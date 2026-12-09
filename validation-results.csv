@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (cleaned supplied data),"483 valid transactions; net sales ₹699,180.00; gross profit ₹244,662.88","483 valid transactions; net sales ₹699,180.00; gross profit ₹244,662.88",PASS,Reconciled totals calculated from cleaned-sales.csv; returned rows excluded from sales and cost.
+T02,Missing or empty input,0 valid rows; net sales 0; margin reported as N/A; no crash,0 valid rows; net sales 0; margin N/A,PASS,Executed empty-data test using an empty copy of the cleaned dataset.
+T03,Constraint violation (synthetic negative quantity),Reject row because quantity must be greater than zero,Constraint violation: quantity must be greater than zero,PASS,Executed a synthetic test row with quantity = -2; test raised the documented validation error.
